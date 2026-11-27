@@ -1,8 +1,9 @@
 import { PenSquare } from 'lucide-react';
-import type { FontScale, WorkspaceSection } from '../types';
+import type { FontScale, UserSession, WorkspaceSection } from '../types';
 import { FontScaleSwitcher } from './FontScaleSwitcher';
 
 interface TopBarProps {
+  session: UserSession;
   activeSection: WorkspaceSection;
   fontScale: FontScale;
   onSelectSection: (section: WorkspaceSection) => void;
@@ -11,17 +12,20 @@ interface TopBarProps {
 }
 
 export function TopBar({
+  session,
   activeSection,
   fontScale,
   onSelectSection,
   onChangeFontScale,
   onOpenNewPost,
 }: TopBarProps) {
-  const navItems: { id: WorkspaceSection; label: string }[] = [
+  const allNavItems: { id: WorkspaceSection; label: string; adminOnly?: boolean }[] = [
     { id: 'studio', label: 'Студия' },
     { id: 'saved', label: 'Сохранённые' },
-    { id: 'knowledge', label: 'База знаний' },
+    { id: 'knowledge', label: 'База знаний', adminOnly: true },
   ];
+
+  const navItems = allNavItems.filter((item) => !item.adminOnly || session.isAdmin);
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b-2 border-[#C8DCD8]">

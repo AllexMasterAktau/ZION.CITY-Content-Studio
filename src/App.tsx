@@ -98,12 +98,6 @@ function loadNetworkDrafts(): Record<SocialNetworkId, NetworkPostDraft> {
   }
 }
 
-const FONT_SCALE_ROOT_PX: Record<FontScale, string> = {
-  smaller: '14px',
-  normal: '16px',
-  larger: '18px',
-};
-
 function loadJsonFromStorage<T>(key: string, fallback: T): T {
   try {
     const raw = window.localStorage.getItem(key);
@@ -114,15 +108,23 @@ function loadJsonFromStorage<T>(key: string, fallback: T): T {
   }
 }
 
+function getRootPxForStep(step: number): string {
+  const clamped = Math.max(-3, Math.min(3, Math.round(step)));
+  // Base 16px at step 0, each step is ~2px (-3: 10px, -2: 12px, -1: 14px, 0: 16px, +1: 18px, +2: 20px, +3: 22px)
+  const basePx = 16 + clamped * 2;
+  return `${basePx}px`;
+}
+
 function loadFontScale(): FontScale {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.FONT_SCALE);
-    if (raw === 'smaller' || raw === 'normal' || raw === 'larger') {
-      return raw;
+    if (raw !== null && !isNaN(Number(raw))) {
+      const num = Number(raw);
+      if (num >= -3 && num <= 3) return num;
     }
-    return 'normal';
+    return 0;
   } catch {
-    return 'normal';
+    return 0;
   }
 }
 
@@ -259,9 +261,9 @@ export default function App() {
   }, [session, syncDriveKnowledge]);
 
   useEffect(() => {
-    document.documentElement.style.fontSize = FONT_SCALE_ROOT_PX[fontScale];
+    document.documentElement.style.fontSize = getRootPxForStep(fontScale);
     try {
-      window.localStorage.setItem(STORAGE_KEYS.FONT_SCALE, fontScale);
+      window.localStorage.setItem(STORAGE_KEYS.FONT_SCALE, String(fontScale));
     } catch {
       // Ignore storage quota errors
     }
@@ -390,6 +392,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F2F6F5] text-[#0B1F1C] flex flex-col">
       <TopBar
+        session={session}
         activeSection={activeSection}
         fontScale={fontScale}
         onSelectSection={setActiveSection}

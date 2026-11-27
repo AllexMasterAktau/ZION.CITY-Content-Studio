@@ -6,6 +6,17 @@ interface FontScaleSwitcherProps {
 }
 
 export function FontScaleSwitcher({ value, onChange }: FontScaleSwitcherProps) {
+  const currentStep = typeof value === 'number' && value >= -3 && value <= 3 ? value : 0;
+
+  const canDecrease = currentStep > -3;
+  const canIncrease = currentStep < 3;
+
+  const formatStepLabel = (step: number) => {
+    if (step > 0) return `+${step}`;
+    if (step < 0) return `${step}`;
+    return '0';
+  };
+
   return (
     <div
       className="inline-flex items-center gap-1.5 p-1 rounded-xl border-2 border-[#8FB5AF] bg-[#EDF5F3] shrink-0"
@@ -14,13 +25,14 @@ export function FontScaleSwitcher({ value, onChange }: FontScaleSwitcherProps) {
     >
       <button
         type="button"
-        onClick={() => onChange('smaller')}
-        aria-pressed={value === 'smaller'}
-        title="Уменьшенный шрифт (А-)"
-        className={`px-3 py-1.5 rounded-lg text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-          value === 'smaller'
-            ? 'bg-[#0F766E] text-white shadow-xs'
-            : 'text-[#132A27] hover:bg-white'
+        disabled={!canDecrease}
+        onClick={() => {
+          if (canDecrease) onChange(currentStep - 1);
+        }}
+        aria-label="Уменьшить шрифт (А-)"
+        title={`Уменьшить шрифт (текущий: ${formatStepLabel(currentStep)})`}
+        className={`px-2.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+          currentStep < 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
         А-
@@ -28,27 +40,26 @@ export function FontScaleSwitcher({ value, onChange }: FontScaleSwitcherProps) {
 
       <button
         type="button"
-        onClick={() => onChange('normal')}
-        aria-pressed={value === 'normal'}
-        title="Стандартный размер шрифта (А)"
+        onClick={() => onChange(0)}
+        aria-label="Сбросить размер шрифта (А)"
+        title={`Сбросить размер шрифта к стандартному (0). Текущий шаг: ${formatStepLabel(currentStep)}`}
         className={`px-3 py-1.5 rounded-lg text-[15px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-          value === 'normal'
-            ? 'bg-[#0F766E] text-white shadow-xs'
-            : 'text-[#132A27] hover:bg-white'
+          currentStep === 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
-        А
+        А <span className="text-[11px] font-mono-nums opacity-90">({formatStepLabel(currentStep)})</span>
       </button>
 
       <button
         type="button"
-        onClick={() => onChange('larger')}
-        aria-pressed={value === 'larger'}
-        title="Увеличенный шрифт (А+)"
-        className={`px-3 py-1.5 rounded-lg text-[17px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-          value === 'larger'
-            ? 'bg-[#0F766E] text-white shadow-xs'
-            : 'text-[#132A27] hover:bg-white'
+        disabled={!canIncrease}
+        onClick={() => {
+          if (canIncrease) onChange(currentStep + 1);
+        }}
+        aria-label="Увеличить шрифт (А+)"
+        title={`Увеличить шрифт (текущий: ${formatStepLabel(currentStep)})`}
+        className={`px-2.5 py-1.5 rounded-lg text-[17px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+          currentStep > 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
         А+

@@ -448,6 +448,22 @@ export default function App() {
         onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
         onSavePost={handleSavePost}
       />
+
+      <footer className="mt-auto py-5 px-6 border-t-2 border-[#DCEAE7] bg-[#FAFDFC] text-center">
+        <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-center gap-2 text-[0.95rem] text-[#1E3532]">
+          <span>ZION.CITY Content Studio</span>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://t.me/AllexMaster"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Связаться с разработчиком в Telegram"
+            className="font-bold text-[#0F766E] hover:text-[#0B5B54] underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-xs"
+          >
+            Разработчик: Allex Master® 2026
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -29,25 +29,25 @@ export function FontScaleSwitcher({ value, onChange }: FontScaleSwitcherProps) {
         onClick={() => {
           if (canDecrease) onChange(currentStep - 1);
         }}
-        aria-label="Уменьшить шрифт (А-)"
-        title={`Уменьшить шрифт (текущий: ${formatStepLabel(currentStep)})`}
-        className={`px-2.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+        aria-label="Уменьшить шрифт (-)"
+        title={`Уменьшить шрифт (текущий шаг: ${formatStepLabel(currentStep)})`}
+        className={`px-3 py-1.5 rounded-lg text-[14px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
           currentStep < 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
-        А-
+        -
       </button>
 
       <button
         type="button"
         onClick={() => onChange(0)}
-        aria-label="Сбросить размер шрифта (А)"
-        title={`Сбросить размер шрифта к стандартному (0). Текущий шаг: ${formatStepLabel(currentStep)}`}
+        aria-label="Сбросить размер шрифта в стандартный (А)"
+        title={`Стандартный размер шрифта (0). Текущий шаг: ${formatStepLabel(currentStep)}`}
         className={`px-3 py-1.5 rounded-lg text-[15px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
           currentStep === 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
-        А <span className="text-[11px] font-mono-nums opacity-90">({formatStepLabel(currentStep)})</span>
+        А <span className="text-[11px] font-mono-nums opacity-95">({formatStepLabel(currentStep)})</span>
       </button>
 
       <button
@@ -56,13 +56,13 @@ export function FontScaleSwitcher({ value, onChange }: FontScaleSwitcherProps) {
         onClick={() => {
           if (canIncrease) onChange(currentStep + 1);
         }}
-        aria-label="Увеличить шрифт (А+)"
-        title={`Увеличить шрифт (текущий: ${formatStepLabel(currentStep)})`}
-        className={`px-2.5 py-1.5 rounded-lg text-[17px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+        aria-label="Увеличить шрифт (+)"
+        title={`Увеличить шрифт (текущий шаг: ${formatStepLabel(currentStep)})`}
+        className={`px-3 py-1.5 rounded-lg text-[16px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
           currentStep > 0 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-[#132A27] hover:bg-white'
         }`}
       >
-        А+
+        +
       </button>
     </div>
   );

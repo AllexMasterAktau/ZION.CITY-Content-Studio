@@ -1,6 +1,6 @@
 export type ContactChannel = 'telegram' | 'whatsapp';
 
-export type FontScale = 'normal' | 'larger' | 'max';
+export type FontScale = 'smaller' | 'normal' | 'larger';
 
 export interface UserSession {
   channel: ContactChannel;

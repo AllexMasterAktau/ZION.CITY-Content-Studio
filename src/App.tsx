@@ -99,9 +99,9 @@ function loadNetworkDrafts(): Record<SocialNetworkId, NetworkPostDraft> {
 }
 
 const FONT_SCALE_ROOT_PX: Record<FontScale, string> = {
-  normal: '14px',
-  larger: '16px',
-  max: '18px',
+  smaller: '14px',
+  normal: '16px',
+  larger: '18px',
 };
 
 function loadJsonFromStorage<T>(key: string, fallback: T): T {
@@ -117,7 +117,7 @@ function loadJsonFromStorage<T>(key: string, fallback: T): T {
 function loadFontScale(): FontScale {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.FONT_SCALE);
-    if (raw === 'normal' || raw === 'larger' || raw === 'max') {
+    if (raw === 'smaller' || raw === 'normal' || raw === 'larger') {
       return raw;
     }
     return 'normal';

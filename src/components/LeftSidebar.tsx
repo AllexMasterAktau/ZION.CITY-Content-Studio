@@ -123,19 +123,12 @@ export function LeftSidebar({
 
       {/* Карточка Telegram-бота ZION.CITY с QR-кодом */}
       <div className="bg-white border-2 border-[#B5D0CB] rounded-2xl p-5 text-center">
-        <div className="flex items-center justify-center gap-2 text-[1.0625rem] font-bold text-[#0B1F1C] mb-3">
-          <MessageCircle className="w-5 h-5 text-[#0F766E] shrink-0" />
-          <h2 className="font-display text-[1.1875rem] font-bold text-[#0B1F1C]">
-            Telegram-бот ZION.CITY
-          </h2>
-        </div>
-
         <a
           href="https://t.me/ZIONCITYAIBOT"
           target="_blank"
           rel="noopener noreferrer"
           title="Открыть Telegram-бот @ZIONCITYAIBOT"
-          className="group block w-fit mx-auto p-2.5 bg-white rounded-xl border-2 border-[#CFE0DD] hover:border-[#0F766E] hover:shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+          className="group block w-fit mx-auto p-2 bg-white rounded-xl border-2 border-[#CFE0DD] hover:border-[#0F766E] hover:shadow-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
         >
           <img
             src="/assets/aistudio/photo_2026-11-04_21-52-57_e75be1db.jpg"

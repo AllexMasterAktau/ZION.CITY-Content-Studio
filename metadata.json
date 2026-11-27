@@ -1,0 +1,6 @@
+{
+  "name": "ZION.CITY Content Studio",
+  "description": "Контент-студия для участников сообщества ZION.CITY: генерация тёплых, понятных постов для аудитории 30+ в Telegram, ВКонтакте, Instagram и Одноклассниках.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

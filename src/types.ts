@@ -10,7 +10,7 @@ export interface UserSession {
   savedAt: string;
 }
 
-export type SocialNetworkId = 'telegram' | 'vk' | 'instagram' | 'ok';
+export type SocialNetworkId = 'telegram' | 'vk' | 'instagram' | 'ok' | 'forum';
 
 export type AudienceCategory = 'all' | 'family' | 'business' | 'community';
 

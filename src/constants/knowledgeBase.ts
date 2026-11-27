@@ -122,6 +122,17 @@ export const SOCIAL_NETWORKS: Record<SocialNetworkId, SocialNetworkConfig> = {
     structureRule:
       'Уважительное, тёплое начало без иностранных слов и сложных терминов, жизненная история про семью, доброе соседство или надёжных людей рядом, простой вопрос в конце, на который легко ответить в комментариях.',
   },
+  forum: {
+    id: 'forum',
+    name: 'Форум',
+    shortLabel: 'Форум',
+    minChars: 3500,
+    maxChars: 7000,
+    recommendedRange: '3 500–7 000 симв.',
+    audienceNote: 'Развёрнутая аналитическая статья для форума или блог-платформы',
+    structureRule:
+      'Ёмкий заголовок темы, жизненное вступление, 3–5 подробных смысловых разделов с понятными подзаголовками, структурированные списки преимуществ и механизмов экосистемы ZION.CITY, честное заключение и открытый вопрос для вовлечения участников в дискуссию.',
+  },
 };
 
 export const SOCIAL_NETWORK_ORDER: SocialNetworkId[] = [
@@ -129,6 +140,14 @@ export const SOCIAL_NETWORK_ORDER: SocialNetworkId[] = [
   'vk',
   'instagram',
   'ok',
+];
+
+export const ALL_CONTENT_CHANNELS: SocialNetworkId[] = [
+  'telegram',
+  'vk',
+  'instagram',
+  'ok',
+  'forum',
 ];
 
 export const AUDIENCE_FILTERS: {

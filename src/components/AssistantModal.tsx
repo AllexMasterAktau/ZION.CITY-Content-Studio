@@ -12,10 +12,10 @@ import {
   X,
 } from 'lucide-react';
 import {
+  ALL_CONTENT_CHANNELS,
   POST_FOCUS_OPTIONS,
   READY_TOPICS,
   SOCIAL_NETWORKS,
-  SOCIAL_NETWORK_ORDER,
 } from '../constants/knowledgeBase';
 import type {
   AudienceCategory,
@@ -56,6 +56,7 @@ function createNetworkMap<T>(initialValue: T): Record<SocialNetworkId, T> {
     vk: initialValue,
     instagram: initialValue,
     ok: initialValue,
+    forum: initialValue,
   };
 }
 
@@ -113,6 +114,7 @@ export function AssistantModal({
   }
 
   const network = SOCIAL_NETWORKS[networkId];
+  const isForum = networkId === 'forum';
   const activeDraft = draftsByNetwork[networkId];
   const topic = activeDraft.topic;
   const focus = activeDraft.focus;
@@ -287,9 +289,11 @@ export function AssistantModal({
     const targetNetwork = networkId;
     const draft = draftsByNetwork[targetNetwork];
     if (!draft.editedText.trim() || draft.savedThisDraft) return;
+    const fallbackTitle =
+      targetNetwork === 'forum' ? 'Статья для форума ZION.CITY' : 'Пост для сообщества ZION.CITY';
     onSavePost({
       networkId: targetNetwork,
-      topic: draft.topic.trim() || 'Пост для сообщества ZION.CITY',
+      topic: draft.topic.trim() || fallbackTitle,
       postText: draft.editedText.trim(),
       keywords: draft.result?.keywords ?? [],
     });
@@ -314,7 +318,9 @@ export function AssistantModal({
               id="assistant-modal-title"
               className="font-display text-[1.5rem] font-bold text-[#0B1F1C] truncate"
             >
-              ИИ-ассистент ZION.CITY · {network.name}
+              {isForum
+                ? 'ИИ-ассистент ZION.CITY · Статья для форума'
+                : `ИИ-ассистент ZION.CITY · ${network.name}`}
             </h2>
             <p className="text-[1.0625rem] text-[#1E3532] mt-0.5 truncate">
               Норма объёма: {network.minChars}–{network.maxChars} знаков · {network.audienceNote}
@@ -332,14 +338,14 @@ export function AssistantModal({
 
         {/* Двухколоночная рабочая область диалога для ПК */}
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_1.12fr] divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#CFE0DD]">
-          {/* Левая колонка: выбор соцсети, готовые вопросы 30+ и своя тема */}
+          {/* Левая колонка: выбор соцсети, готовые вопросы и своя тема */}
           <div className="overflow-y-auto px-7 py-6 space-y-5">
             <div>
               <span className="block text-[1.0625rem] font-bold text-[#0B1F1C] mb-2">
-                Социальная сеть
+                Площадка публикации
               </span>
-              <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
-                {SOCIAL_NETWORK_ORDER.map((id) => {
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
+                {ALL_CONTENT_CHANNELS.map((id) => {
                   const item = SOCIAL_NETWORKS[id];
                   const active = id === networkId;
                   return (
@@ -364,7 +370,7 @@ export function AssistantModal({
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[1.0625rem] font-bold text-[#0B1F1C]">
-                  Готовые вопросы для аудитории 30+
+                  Готовые жизненные темы и вопросы
                 </span>
                 {activeCategory !== 'all' && (
                   <button
@@ -427,7 +433,11 @@ export function AssistantModal({
                     setErrorByNetwork((prev) => ({ ...prev, [networkId]: null }));
                   }
                 }}
-                placeholder="Например: Почему после 40 лет так важно иметь круг надёжных людей рядом"
+                placeholder={
+                  isForum
+                    ? 'Например: Как децентрализованные экосистемы вроде ZION.CITY защищают персональные данные и развивают малый бизнес'
+                    : 'Например: Почему после 40 лет так важно иметь круг надёжных людей рядом'
+                }
                 className="w-full rounded-xl border-2 border-[#7CA69F] bg-white px-4 py-3 text-[1.1875rem] leading-[1.6] text-[#0B1F1C] placeholder:text-[#4F6864] focus:outline-none focus:border-[#0F766E] focus:ring-3 focus:ring-[#0F766E]/25 resize-none"
               />
             </div>
@@ -489,7 +499,7 @@ export function AssistantModal({
                 {isLoading ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin shrink-0" />
-                    <span>Пишем текст...</span>
+                    <span>{isForum ? 'Пишем статью...' : 'Пишем текст...'}</span>
                   </>
                 ) : result ? (
                   <>
@@ -499,7 +509,7 @@ export function AssistantModal({
                 ) : (
                   <>
                     <Send className="w-5 h-5 shrink-0" />
-                    <span>Сгенерировать пост</span>
+                    <span>{isForum ? 'Сгенерировать статью' : 'Сгенерировать пост'}</span>
                   </>
                 )}
               </button>
@@ -532,7 +542,7 @@ export function AssistantModal({
                 htmlFor="generated-post-editor"
                 className="font-display text-[1.375rem] font-bold text-[#0B1F1C]"
               >
-                Готовый пост для {network.name}
+                {isForum ? 'Готовая статья для форума' : `Готовый пост для ${network.name}`}
               </label>
 
               <div className="flex items-center gap-2 text-[1.125rem]">
@@ -674,11 +684,14 @@ export function AssistantModal({
                   <FileText className="w-6 h-6" />
                 </div>
                 <p className="font-display text-[1.25rem] font-bold text-[#0B1F1C]">
-                  Здесь появится готовый пост для {network.name}
+                  {isForum
+                    ? 'Здесь появится готовая статья для форума'
+                    : `Здесь появится готовый пост для ${network.name}`}
                 </p>
                 <p className="mt-2 text-[1.125rem] leading-[1.65] text-[#1E3532] max-w-md">
-                  Выберите готовый вопрос слева или введите свою тему и нажмите «Сгенерировать
-                  пост». Текст выведется крупным шрифтом со счётчиком знаков и проверкой нормы.
+                  {isForum
+                    ? 'Выберите готовую тему слева или введите свой вопрос и нажмите «Сгенерировать статью». Текст выведется со счётчиком знаков (норма 3 500–7 000 зн.) и разметкой разделов.'
+                    : 'Выберите готовый вопрос слева или введите свою тему и нажмите «Сгенерировать пост». Текст выведется со счётчиком знаков и проверкой нормы.'}
                 </p>
               </div>
             )}

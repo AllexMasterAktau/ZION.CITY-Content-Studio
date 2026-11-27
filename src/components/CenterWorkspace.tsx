@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  ALL_CONTENT_CHANNELS,
   AUDIENCE_FILTERS,
   READY_TOPICS,
   SOCIAL_NETWORKS,
@@ -24,6 +25,7 @@ import type {
   AudienceCategory,
   DriveSyncState,
   KnowledgeFile,
+  NetworkPostDraft,
   SavedPost,
   SocialNetworkId,
   WorkspaceSection,
@@ -38,6 +40,7 @@ interface CenterWorkspaceProps {
   extraKnowledge: string;
   knowledgeFiles: KnowledgeFile[];
   driveState: DriveSyncState;
+  draftsByNetwork: Record<SocialNetworkId, NetworkPostDraft>;
   onRefreshDrive: () => void;
   onUpdateExtraKnowledge: (value: string) => void;
   onAddKnowledgeFiles: (files: KnowledgeFile[]) => void;
@@ -54,6 +57,7 @@ export function CenterWorkspace({
   extraKnowledge,
   knowledgeFiles,
   driveState,
+  draftsByNetwork,
   onRefreshDrive,
   onUpdateExtraKnowledge,
   onAddKnowledgeFiles,
@@ -173,15 +177,30 @@ export function CenterWorkspace({
             <div className="mt-6 divide-y-2 divide-[#DCEAE7] border-t-2 border-[#DCEAE7]">
               {savedPosts.map((post) => {
                 const isCopied = copiedId === post.id;
+                const isForum = post.networkId === 'forum';
                 const formattedDate = new Date(post.createdAt).toLocaleDateString('ru-RU', {
                   day: 'numeric',
                   month: 'short',
                 });
                 return (
-                  <article key={post.id} className="py-6 first:pt-6 last:pb-1">
+                  <article
+                    key={post.id}
+                    className={`py-6 first:pt-6 last:pb-1 ${
+                      isForum
+                        ? 'bg-[#F2F8F7] -mx-4 px-5 my-2.5 rounded-xl border-2 border-[#9BC5BE]'
+                        : ''
+                    }`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
                       <div className="flex flex-wrap items-center gap-2.5 text-[1.0625rem] text-[#1E3532]">
-                        <span className="font-bold text-[#0A5C55]">{post.networkName}</span>
+                        {isForum ? (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0F766E] text-white font-bold text-[0.95rem]">
+                            <SocialNetworkIcon id="forum" className="w-4 h-4 shrink-0" />
+                            <span>Статья для форума</span>
+                          </span>
+                        ) : (
+                          <span className="font-bold text-[#0A5C55]">{post.networkName}</span>
+                        )}
                         <span aria-hidden="true">·</span>
                         <span className="font-mono-nums font-semibold">
                           {post.postText.length} зн.
@@ -594,7 +613,7 @@ export function CenterWorkspace({
           </h1>
           <p className="mt-2 text-[1.1875rem] text-[#1E3532] leading-[1.65]">
             Нажмите на нужную площадку — откроется диалог с ИИ-ассистентом, который подберёт
-            объём, живой тон для аудитории 30+ и органичные ключевые фразы.
+            объём, живой тон для взрослой аудитории и органичные ключевые фразы.
           </p>
         </div>
 
@@ -630,11 +649,161 @@ export function CenterWorkspace({
                     {net.recommendedRange}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Адаптация 30+</span>
+                  <span>Живой стиль</span>
                 </div>
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Отдельный блок: Статьи для форумов */}
+      <section className="bg-gradient-to-br from-white to-[#F3F9F8] border-2 border-[#7CA69F] rounded-2xl p-7 shadow-xs">
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b-2 border-[#DCEAE7]">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0F766E] text-white font-bold text-[0.875rem] uppercase tracking-wide">
+                <SocialNetworkIcon id="forum" className="w-4 h-4 shrink-0" />
+                <span>Аналитический формат</span>
+              </span>
+              <span className="text-[0.95rem] font-semibold text-[#0A5C55]">
+                Форумы, блоги и дискуссионные ветки
+              </span>
+            </div>
+            <h2 className="font-display text-[1.625rem] font-bold text-[#0B1F1C] leading-tight">
+              Статьи для форумов
+            </h2>
+            <p className="mt-2 text-[1.125rem] text-[#1E3532] leading-[1.65]">
+              Развёрнутые авторские материалы с раскрытием философии, модулей безопасности и финансовой модели Алтын. Без спама и хайпа — спокойный, уважительный и аргументированный тон.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onOpenAssistant('forum')}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.125rem] font-bold px-6 py-3.5 transition-colors whitespace-nowrap cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 shrink-0"
+          >
+            <SocialNetworkIcon id="forum" className="w-5 h-5 shrink-0" />
+            <span>
+              {draftsByNetwork.forum.editedText.trim()
+                ? `Открыть редактор статьи (${draftsByNetwork.forum.editedText.length} зн.)`
+                : 'Написать статью для форума'}
+            </span>
+          </button>
+        </div>
+
+        {/* Индикатор нормы объёма 3 500–7 000 знаков с пробелами */}
+        <div className="mt-6 p-5 rounded-xl border-2 border-[#B5D0CB] bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[1.0625rem] font-bold text-[#0B1F1C]">
+                Рекомендуемый объём статьи:
+              </span>
+              <span className="font-mono-nums font-extrabold text-[#0A5C55] text-[1.0625rem] bg-[#E6F4F1] px-2.5 py-0.5 rounded-md border border-[#9BC5BE]">
+                3 500–7 000 символов с пробелами
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-[1rem]">
+              <span className="text-[#1E3532]">Текущий черновик статьи:</span>
+              <span className="font-mono-nums font-bold text-[#0B1F1C]">
+                {draftsByNetwork.forum.editedText.length} зн.
+              </span>
+            </div>
+          </div>
+
+          {/* Шкала нормы */}
+          <div className="h-3 w-full rounded-full bg-[#E3ECEA] overflow-hidden border border-[#CFE0DD]">
+            <div
+              className={`h-full transition-all duration-200 ${
+                draftsByNetwork.forum.editedText.length === 0
+                  ? 'bg-[#94A3B8]'
+                  : draftsByNetwork.forum.editedText.length >= 3500 &&
+                      draftsByNetwork.forum.editedText.length <= 7000
+                    ? 'bg-[#0F766E]'
+                    : draftsByNetwork.forum.editedText.length > 7000
+                      ? 'bg-[#B45309]'
+                      : 'bg-[#0D9488]'
+              }`}
+              style={{
+                width: `${Math.min(
+                  100,
+                  Math.round((draftsByNetwork.forum.editedText.length / 7000) * 100),
+                )}%`,
+              }}
+            />
+          </div>
+
+          <p
+            className={`mt-2.5 text-[1rem] font-bold ${
+              draftsByNetwork.forum.editedText.length === 0
+                ? 'text-[#1E3532]'
+                : draftsByNetwork.forum.editedText.length >= 3500 &&
+                    draftsByNetwork.forum.editedText.length <= 7000
+                  ? 'text-[#0A5C55]'
+                  : 'text-[#92400E]'
+            }`}
+          >
+            {draftsByNetwork.forum.editedText.length === 0
+              ? 'Черновик пока пуст. Запустите генератор или выберите тему ниже — ИИ подготовит глубокий материал на 3 500–7 000 знаков с логичными подзаголовками.'
+              : draftsByNetwork.forum.editedText.length >= 3500 &&
+                  draftsByNetwork.forum.editedText.length <= 7000
+                ? '✓ Текст попадает в комфортный диапазон нормы (3 500–7 000 знаков) для развёрнутой публикации.'
+                : draftsByNetwork.forum.editedText.length < 3500
+                  ? `Короче нормы на ${3500 - draftsByNetwork.forum.editedText.length} знаков — можно добавить разбор механизмов или практический жизненный пример.`
+                  : `Длиннее нормы на ${draftsByNetwork.forum.editedText.length - 7000} знаков — рекомендуется разбить статью на две логические части.`}
+          </p>
+        </div>
+
+        {/* 4 смысловых ориентира структуры статьи */}
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <div className="p-4 rounded-xl border border-[#B5D0CB] bg-white">
+            <span className="text-[0.875rem] font-extrabold text-[#0A5C55] uppercase">
+              1. Введение
+            </span>
+            <p className="font-bold text-[#0B1F1C] text-[1.0625rem] mt-1">
+              Жизненная ситуация
+            </p>
+            <p className="text-[0.95rem] text-[#1E3532] mt-1 leading-[1.5]">
+              Начало без рекламного пафоса, понятная бытовая проблема семьи или малого бизнеса.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl border border-[#B5D0CB] bg-white">
+            <span className="text-[0.875rem] font-extrabold text-[#0A5C55] uppercase">
+              2. Суть идеи
+            </span>
+            <p className="font-bold text-[#0B1F1C] text-[1.0625rem] mt-1">
+              Решение ZION.CITY
+            </p>
+            <p className="text-[0.95rem] text-[#1E3532] mt-1 leading-[1.5]">
+              Практическая выгода: защита данных, нулевые комиссии и честные связи без посредников.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl border border-[#B5D0CB] bg-white">
+            <span className="text-[0.875rem] font-extrabold text-[#0A5C55] uppercase">
+              3. Механика
+            </span>
+            <p className="font-bold text-[#0B1F1C] text-[1.0625rem] mt-1">
+              Подзаголовки и списки
+            </p>
+            <p className="text-[0.95rem] text-[#1E3532] mt-1 leading-[1.5]">
+              Структурированный разбор: Altyn Coin, Altyn Token, 8 модулей жизни и личные боты.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl border border-[#B5D0CB] bg-white">
+            <span className="text-[0.875rem] font-extrabold text-[#0A5C55] uppercase">
+              4. Дискуссия
+            </span>
+            <p className="font-bold text-[#0B1F1C] text-[1.0625rem] mt-1">
+              Вопрос участникам
+            </p>
+            <p className="text-[0.95rem] text-[#1E3532] mt-1 leading-[1.5]">
+              Честное авторское резюме и открытый вопрос, стимулирующий содержательные комментарии.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -655,7 +824,7 @@ export function CenterWorkspace({
             role="group"
             aria-label="Быстрая целевая соцсеть для тем"
           >
-            {SOCIAL_NETWORK_ORDER.map((id) => {
+            {ALL_CONTENT_CHANNELS.map((id) => {
               const net = SOCIAL_NETWORKS[id];
               const active = quickNetwork === id;
               return (
@@ -701,7 +870,9 @@ export function CenterWorkspace({
                 onClick={() => onOpenAssistant(quickNetwork, item.title)}
                 className="shrink-0 self-center rounded-xl border-2 border-[#0F766E] bg-[#FAFDFC] hover:bg-[#0F766E] text-[#0A5C55] hover:text-white text-[1.0625rem] font-bold px-4 py-2.5 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
               >
-                Написать в {SOCIAL_NETWORKS[quickNetwork].shortLabel}
+                {quickNetwork === 'forum'
+                  ? 'Статья для форума'
+                  : `Написать в ${SOCIAL_NETWORKS[quickNetwork].shortLabel}`}
               </button>
             </div>
           ))}

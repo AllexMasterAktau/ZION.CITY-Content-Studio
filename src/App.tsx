@@ -5,7 +5,7 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { LoginGate } from './components/LoginGate';
 import { RightPanel } from './components/RightPanel';
 import { TopBar } from './components/TopBar';
-import { SOCIAL_NETWORKS, SOCIAL_NETWORK_ORDER } from './constants/knowledgeBase';
+import { ALL_CONTENT_CHANNELS, SOCIAL_NETWORKS } from './constants/knowledgeBase';
 import type {
   AudienceCategory,
   DriveSyncState,
@@ -33,6 +33,7 @@ const DEFAULT_FOCUS_BY_NETWORK: Record<SocialNetworkId, PostFocusId> = {
   vk: 'family_benefit',
   instagram: 'gentle_invite',
   ok: 'faq_answer',
+  forum: 'life_story',
 };
 
 function createEmptyNetworkDrafts(): Record<SocialNetworkId, NetworkPostDraft> {
@@ -65,6 +66,13 @@ function createEmptyNetworkDrafts(): Record<SocialNetworkId, NetworkPostDraft> {
       editedText: '',
       savedThisDraft: false,
     },
+    forum: {
+      topic: '',
+      focus: DEFAULT_FOCUS_BY_NETWORK.forum,
+      result: null,
+      editedText: '',
+      savedThisDraft: false,
+    },
   };
 }
 
@@ -74,7 +82,7 @@ function loadNetworkDrafts(): Record<SocialNetworkId, NetworkPostDraft> {
     const raw = window.localStorage.getItem(STORAGE_KEYS.NETWORK_DRAFTS);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw) as Partial<Record<SocialNetworkId, Partial<NetworkPostDraft>>>;
-    for (const id of SOCIAL_NETWORK_ORDER) {
+    for (const id of ALL_CONTENT_CHANNELS) {
       const entry = parsed?.[id];
       if (entry && typeof entry === 'object') {
         defaults[id] = {
@@ -417,6 +425,7 @@ export default function App() {
             extraKnowledge={extraKnowledge}
             knowledgeFiles={knowledgeFiles}
             driveState={driveState}
+            draftsByNetwork={draftsByNetwork}
             onRefreshDrive={() => void syncDriveKnowledge()}
             onUpdateExtraKnowledge={setExtraKnowledge}
             onAddKnowledgeFiles={handleAddKnowledgeFiles}

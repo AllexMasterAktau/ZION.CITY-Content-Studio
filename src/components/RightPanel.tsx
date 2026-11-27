@@ -42,7 +42,7 @@ export function RightPanel({
     <aside className="w-full space-y-5">
       <section className="bg-white border-2 border-[#B5D0CB] rounded-2xl p-5">
         <h2 className="font-display text-[1.25rem] font-bold text-[#0B1F1C]">
-          Фильтр тем 30+
+          Фильтр тем
         </h2>
         <p className="mt-1.5 text-[1.0625rem] text-[#1E3532] leading-[1.55]">
           Отфильтруйте идеи и ключевые фразы под нужный запрос аудитории.
@@ -108,7 +108,7 @@ export function RightPanel({
 
       <section className="bg-white border-2 border-[#B5D0CB] rounded-2xl p-5">
         <h2 className="font-display text-[1.25rem] font-bold text-[#0B1F1C]">
-          Правила стиля 30+
+          Правила стиля
         </h2>
         <div className="mt-3 divide-y-2 divide-[#DCEAE7]">
           {QUICK_WRITING_TIPS.map((tip) => (

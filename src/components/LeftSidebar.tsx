@@ -74,7 +74,7 @@ export function LeftSidebar({
           <button
             type="button"
             onClick={onSwitchAccount}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[#0B1F1C] text-[1.0625rem] font-bold py-2.5 px-4 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+            className="w-full min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[#0B1F1C] text-[1rem] font-bold leading-snug text-center whitespace-normal break-words py-2.5 px-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
           >
             <LogOut className="w-5 h-5 shrink-0" />
             <span>Сменить аккаунт</span>
@@ -95,19 +95,19 @@ export function LeftSidebar({
                 <button
                   type="button"
                   onClick={() => onSelectSection(item.id)}
-                  className={`w-full flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-[1.125rem] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
+                  className={`w-full min-w-0 flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-[1.0625rem] font-bold leading-snug transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
                     isActive
                       ? 'bg-[#0F766E] text-white'
                       : 'text-[#132A27] hover:bg-[#E6F4F1]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0 text-left">
                     <Icon className="w-5 h-5 shrink-0" />
-                    <span className="truncate">{item.label}</span>
+                    <span className="min-w-0 whitespace-normal break-words">{item.label}</span>
                   </span>
                   {typeof item.count === 'number' && (
                     <span
-                      className={`font-mono-nums text-[1.0625rem] shrink-0 ${
+                      className={`font-mono-nums text-[1rem] shrink-0 ${
                         isActive ? 'text-white' : 'text-[#0A5C55]'
                       }`}
                     >
@@ -153,7 +153,7 @@ export function LeftSidebar({
           href="https://t.me/ZIONCITYAIBOT"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3.5 w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] text-[#0A5C55] hover:text-[#0B5B54] text-[1rem] font-bold py-2.5 px-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+          className="mt-3.5 w-full min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] text-[#0A5C55] hover:text-[#0B5B54] text-[1rem] font-bold leading-snug text-center whitespace-normal break-words py-2.5 px-3.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
         >
           <span>Перейти в бота</span>
           <ExternalLink className="w-4 h-4 shrink-0" />

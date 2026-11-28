@@ -29,27 +29,27 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b-2 border-[#C8DCD8]">
-      <div className="max-w-[1600px] mx-auto min-h-[82px] px-6 py-3 flex items-center justify-between gap-6">
+      <div className="max-w-[1600px] mx-auto min-h-[82px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <a
           href="#studio"
           onClick={(e) => {
             e.preventDefault();
             onSelectSection('studio');
           }}
-          className="flex items-center gap-3 bg-[#FAFDFC] border-2 border-[#B5D0CB] hover:border-[#0F766E] rounded-xl px-3.5 py-2 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+          className="min-w-0 max-w-full flex items-center gap-3 bg-[#FAFDFC] border-2 border-[#B5D0CB] hover:border-[#0F766E] rounded-xl px-3.5 py-2 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
         >
           <img
             src="/assets/aistudio/ZIONCITY_logo_80c2007b.png"
             alt="Логотип ZION.CITY"
             className="w-10 h-10 object-contain rounded-lg bg-[#FAFDFC] p-0.5 shadow-xs shrink-0"
           />
-          <span className="font-display text-[1.125rem] font-bold tracking-tight text-[#0B1F1C] whitespace-nowrap leading-tight">
+          <span className="font-display text-[1.0625rem] font-bold tracking-tight text-[#0B1F1C] leading-tight">
             Студия создания контента <br />
             <span className="text-[#0A5C55] font-extrabold">ZION.CITY</span>
           </span>
         </a>
 
-        <nav className="flex items-center gap-7" aria-label="Разделы студии">
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 min-w-0" aria-label="Разделы студии">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -57,29 +57,25 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSection(item.id)}
-                className={`relative py-1.5 text-[17px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-xs ${
-                  isActive ? 'text-[#0A5C55]' : 'text-[#1E3532] hover:text-[#0B1F1C]'
+                className={`relative min-w-0 py-2 px-1 text-[1.0625rem] font-semibold leading-snug text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-xs border-b-[3px] ${
+                  isActive
+                    ? 'text-[#0A5C55] border-[#0F766E]'
+                    : 'text-[#1E3532] hover:text-[#0B1F1C] border-transparent'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span
-                    className="absolute inset-x-0 -bottom-[23px] h-[3px] bg-[#0F766E]"
-                    aria-hidden="true"
-                  />
-                )}
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
           <FontScaleSwitcher value={fontScale} onChange={onChangeFontScale} />
 
           <button
             type="button"
             onClick={onOpenNewPost}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[17px] font-semibold px-5 py-2.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+            className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.0625rem] font-semibold leading-snug text-center whitespace-normal px-5 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
           >
             <PenSquare className="w-5 h-5 shrink-0" />
             <span>Создать пост</span>

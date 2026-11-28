@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import type { ContactChannel, FontScale, UserSession } from '../types';
 import { FontScaleSwitcher } from './FontScaleSwitcher';
@@ -77,11 +77,67 @@ function validateContact(
   return { valid: true, normalized: normalizedDigits };
 }
 
+function hasAdminQueryParam(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('admin') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGateProps) {
   const [channel, setChannel] = useState<ContactChannel>('telegram');
   const [contactInput, setContactInput] = useState('');
   const [adminCodeInput, setAdminCodeInput] = useState('');
+  const [showAdminField, setShowAdminField] = useState<boolean>(hasAdminQueryParam);
   const [error, setError] = useState<string | null>(null);
+
+  const clickStreakRef = useRef(0);
+  const clickTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isModifierPressed = e.ctrlKey || e.metaKey;
+      const isKeyA =
+        e.code === 'KeyA' ||
+        e.key.toLowerCase() === 'a' ||
+        e.key.toLowerCase() === 'ф';
+
+      if (isModifierPressed && e.shiftKey && isKeyA) {
+        e.preventDefault();
+        setShowAdminField((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (clickTimerRef.current !== null) {
+        window.clearTimeout(clickTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleHeadingClick = () => {
+    clickStreakRef.current += 1;
+
+    if (clickTimerRef.current !== null) {
+      window.clearTimeout(clickTimerRef.current);
+    }
+
+    if (clickStreakRef.current >= 3) {
+      clickStreakRef.current = 0;
+      clickTimerRef.current = null;
+      setShowAdminField((prev) => !prev);
+      return;
+    }
+
+    clickTimerRef.current = window.setTimeout(() => {
+      clickStreakRef.current = 0;
+      clickTimerRef.current = null;
+    }, 650);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -92,7 +148,7 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
     }
 
     const cleanedContact = result.normalized.toLowerCase();
-    const cleanedCode = adminCodeInput.trim().toLowerCase();
+    const cleanedCode = showAdminField ? adminCodeInput.trim().toLowerCase() : '';
 
     const isCreatorByContact =
       cleanedContact.includes('allmasters13') ||
@@ -101,7 +157,11 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
       cleanedContact === 't.me/allmasters13';
 
     const isAdminCodeValid =
-      cleanedCode === 'zion2026' || cleanedCode === 'admin' || cleanedCode === 'robert';
+      cleanedCode === 'zion2026' ||
+      cleanedCode === 'admin' ||
+      cleanedCode === 'robert' ||
+      cleanedCode.includes('allmasters13') ||
+      cleanedCode.includes('allexmaster');
 
     const isAdmin = isCreatorByContact || isAdminCodeValid;
 
@@ -116,8 +176,8 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
   };
 
   return (
-    <div className="min-h-screen bg-[#F2F6F5] flex flex-col justify-between px-8 py-8">
-      <header className="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-6">
+    <div className="min-h-screen bg-[#F2F6F5] flex flex-col justify-between px-6 sm:px-8 py-8">
+      <header className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4">
         <span className="font-display text-[22px] font-bold tracking-tight text-[#0B1F1C]">
           ZION.CITY Content Studio
         </span>
@@ -125,21 +185,24 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
       </header>
 
       <main className="max-w-[680px] w-full mx-auto my-auto py-8">
-        <div className="bg-white border-2 border-[#B5D0CB] rounded-2xl p-9 shadow-sm">
+        <div className="bg-white border-2 border-[#B5D0CB] rounded-2xl p-6 sm:p-9 shadow-sm">
           <div className="mb-7">
             <p className="text-[1.0625rem] font-semibold text-[#0A5C55] mb-2">
               Вход в кабинет участника
             </p>
-            <h1 className="font-display text-[1.75rem] font-bold text-[#0B1F1C] leading-snug text-balance">
+            <h1
+              onClick={handleHeadingClick}
+              className="font-display text-[1.75rem] font-bold text-[#0B1F1C] leading-snug text-balance select-none"
+            >
               Представьтесь, чтобы открыть студию контента
             </h1>
-            <p className="mt-3 text-[1.1875rem] leading-[1.65] text-[#1E3532]">
-              Укажите ваш Telegram или номер WhatsApp. Для доступа создателя/администратора к базе знаний укажите секретный код администратора.
+            <p className="mt-3 text-[1.125rem] leading-[1.65] text-[#1E3532]">
+              Укажите ваш Telegram или номер WhatsApp, чтобы войти в личный кабинет и приступить к созданию материалов.
             </p>
           </div>
 
           <div
-            className="grid grid-cols-2 gap-2 p-1.5 bg-[#E6F1EF] border-2 border-[#B5D0CB] rounded-xl mb-6"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 bg-[#E6F1EF] border-2 border-[#B5D0CB] rounded-xl mb-6"
             role="tablist"
             aria-label="Выбор мессенджера для входа"
           >
@@ -151,7 +214,7 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
                 setChannel('telegram');
                 setError(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg text-[1.125rem] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-w-0 w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words transition-colors cursor-pointer ${
                 channel === 'telegram'
                   ? 'bg-[#0F766E] text-white shadow-xs'
                   : 'text-[#132A27] hover:bg-white'
@@ -168,7 +231,7 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
                 setChannel('whatsapp');
                 setError(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg text-[1.125rem] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-w-0 w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words transition-colors cursor-pointer ${
                 channel === 'whatsapp'
                   ? 'bg-[#0F766E] text-white shadow-xs'
                   : 'text-[#132A27] hover:bg-white'
@@ -222,30 +285,32 @@ export function LoginGate({ fontScale, onChangeFontScale, onComplete }: LoginGat
               )}
             </div>
 
-            <div>
-              <label
-                htmlFor="admin-code-input"
-                className="block text-[1.125rem] font-bold text-[#0B1F1C] mb-2 flex items-center gap-2"
-              >
-                <ShieldCheck className="w-5 h-5 text-[#0A5C55]" />
-                <span>Секретный код админа / создателя (опционально)</span>
-              </label>
-              <input
-                id="admin-code-input"
-                type="password"
-                value={adminCodeInput}
-                onChange={(e) => setAdminCodeInput(e.target.value)}
-                placeholder="Для доступа к Базе знаний (AllexMaster)"
-                className="w-full rounded-xl border-2 border-[#7CA69F] bg-white px-4 py-3 text-[1.1875rem] font-medium text-[#0B1F1C] placeholder:text-[#4F6864] focus:outline-none focus:border-[#0F766E] focus:ring-3 focus:ring-[#0F766E]/25"
-              />
-              <p className="mt-1.5 text-[1rem] text-[#1E3532]">
-                Если вы создатель (allmasters13@gmail.com), введите секретный код или укажите ваш логин для открытия вкладки «База знаний».
-              </p>
-            </div>
+            {showAdminField && (
+              <div className="rounded-xl border-2 border-[#9BC5BE] bg-[#F7FBFA] p-4 space-y-2">
+                <label
+                  htmlFor="admin-code-input"
+                  className="text-[1.0625rem] font-bold text-[#0B1F1C] flex items-center gap-2"
+                >
+                  <ShieldCheck className="w-5 h-5 text-[#0A5C55] shrink-0" />
+                  <span>Секретный код админа / создателя (опционально)</span>
+                </label>
+                <input
+                  id="admin-code-input"
+                  type="password"
+                  value={adminCodeInput}
+                  onChange={(e) => setAdminCodeInput(e.target.value)}
+                  placeholder="Код администратора или логин создателя"
+                  className="w-full rounded-xl border-2 border-[#7CA69F] bg-white px-4 py-3 text-[1.125rem] font-medium text-[#0B1F1C] placeholder:text-[#4F6864] focus:outline-none focus:border-[#0F766E] focus:ring-3 focus:ring-[#0F766E]/25"
+                />
+                <p className="text-[0.95rem] text-[#1E3532]">
+                  Если вы создатель (allmasters13@gmail.com), введите секретный код или ваш логин для открытия вкладки «База знаний» и синхронизации с Google Диском.
+                </p>
+              </div>
+            )}
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white font-bold text-[1.1875rem] py-4 px-6 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+              className="w-full min-w-0 flex items-center justify-center gap-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white font-bold text-[1.125rem] leading-snug text-center whitespace-normal py-4 px-6 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
             >
               <span>Войти в Content Studio</span>
               <ArrowRight className="w-5 h-5 shrink-0" />

@@ -61,13 +61,13 @@ export function RightPanel({
                 key={filter.id}
                 type="button"
                 onClick={() => onSelectCategory(filter.id)}
-                className={`w-full flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-left text-[1.0625rem] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
+                className={`w-full min-w-0 flex items-center justify-between gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-[1rem] font-bold leading-snug transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
                   isActive
                     ? 'border-[#0F766E] bg-[#0F766E] text-white'
                     : 'border-[#B5D0CB] bg-[#FAFDFC] text-[#0B1F1C] hover:bg-[#E6F4F1]'
                 }`}
               >
-                <span className="truncate">{filter.label}</span>
+                <span className="min-w-0 whitespace-normal break-words">{filter.label}</span>
                 <span
                   className={`font-mono-nums shrink-0 ${
                     isActive ? 'text-white' : 'text-[#0A5C55]'
@@ -95,9 +95,9 @@ export function RightPanel({
               key={item.id}
               type="button"
               onClick={() => onLaunchTopic('telegram', item.title)}
-              className="group w-full flex items-start justify-between gap-2 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] p-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+              className="group w-full min-w-0 flex items-start justify-between gap-2.5 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] p-3.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
             >
-              <span className="text-[1.0625rem] font-semibold text-[#0B1F1C] leading-[1.5]">
+              <span className="min-w-0 text-[1rem] font-semibold text-[#0B1F1C] leading-[1.5] whitespace-normal break-words">
                 {item.title}
               </span>
               <ArrowUpRight className="w-5 h-5 text-[#0A5C55] shrink-0 mt-0.5" />
@@ -136,12 +136,12 @@ export function RightPanel({
                 <button
                   type="button"
                   onClick={() => handleCopyKeyword(kw)}
-                  className="w-full flex items-center justify-between gap-2 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] px-3.5 py-2.5 text-[1.0625rem] font-semibold text-[#0B1F1C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                  className="w-full min-w-0 flex items-center justify-between gap-2.5 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] px-3.5 py-2.5 text-left text-[1rem] font-semibold leading-snug text-[#0B1F1C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
                 >
-                  <span className="truncate">{kw}</span>
+                  <span className="min-w-0 whitespace-normal break-words">{kw}</span>
                   {isCopied ? (
                     <span className="inline-flex items-center gap-1 text-[#0A5C55] font-bold shrink-0">
-                      <Check className="w-5 h-5" />
+                      <Check className="w-5 h-5 shrink-0" />
                       <span>Скопировано</span>
                     </span>
                   ) : (

@@ -330,7 +330,7 @@ export function AssistantModal({
             type="button"
             onClick={onClose}
             aria-label="Закрыть окно"
-            className="w-11 h-11 rounded-xl border-2 border-[#B5D0CB] flex items-center justify-center text-[#0B1F1C] hover:bg-[#E6F4F1] hover:border-[#0F766E] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+            className="min-w-[2.75rem] min-h-[2.75rem] p-2 rounded-xl border-2 border-[#B5D0CB] flex items-center justify-center text-[#0B1F1C] hover:bg-[#E6F4F1] hover:border-[#0F766E] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
           >
             <X className="w-6 h-6" />
           </button>
@@ -339,12 +339,12 @@ export function AssistantModal({
         {/* Двухколоночная рабочая область диалога для ПК */}
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_1.12fr] divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#CFE0DD]">
           {/* Левая колонка: выбор соцсети, готовые вопросы и своя тема */}
-          <div className="overflow-y-auto px-7 py-6 space-y-5">
+          <div className="overflow-y-auto px-5 sm:px-7 py-6 space-y-5 min-w-0">
             <div>
-              <span className="block text-[1.0625rem] font-bold text-[#0B1F1C] mb-2">
+              <span className="block text-[1.0625rem] font-bold text-[#0B1F1C] mb-2.5">
                 Площадка публикации
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {ALL_CONTENT_CHANNELS.map((id) => {
                   const item = SOCIAL_NETWORKS[id];
                   const active = id === networkId;
@@ -353,7 +353,7 @@ export function AssistantModal({
                       key={id}
                       type="button"
                       onClick={() => setNetworkId(id)}
-                      className={`flex items-center justify-center gap-2 rounded-xl border-2 px-3 py-2.5 text-[1rem] font-bold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
+                      className={`min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 px-3.5 py-2 text-[0.9375rem] font-bold leading-snug text-center whitespace-normal break-words transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
                         active
                           ? 'border-[#0F766E] bg-[#0F766E] text-white'
                           : 'border-[#B5D0CB] bg-white text-[#0B1F1C] hover:bg-[#E6F4F1]'
@@ -368,7 +368,7 @@ export function AssistantModal({
             </div>
 
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span className="text-[1.0625rem] font-bold text-[#0B1F1C]">
                   Готовые жизненные темы и вопросы
                 </span>
@@ -376,7 +376,7 @@ export function AssistantModal({
                   <button
                     type="button"
                     onClick={() => setShowAllTopics((prev) => !prev)}
-                    className="text-[1rem] font-bold text-[#0A5C55] underline cursor-pointer"
+                    className="min-w-0 px-2 py-1 rounded-lg text-[0.95rem] font-bold text-[#0A5C55] underline whitespace-normal text-right cursor-pointer"
                   >
                     {showAllTopics ? 'Только по фильтру' : 'Показать все'}
                   </button>
@@ -397,16 +397,16 @@ export function AssistantModal({
                         }));
                         setErrorByNetwork((prev) => ({ ...prev, [networkId]: null }));
                       }}
-                      className={`w-full text-left rounded-xl border-2 px-4 py-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
+                      className={`w-full min-w-0 text-left rounded-xl border-2 px-4 py-3 whitespace-normal break-words transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
                         isSelected
                           ? 'border-[#0F766E] bg-[#E6F4F1]'
                           : 'border-[#B5D0CB] bg-[#FAFDFC] hover:border-[#0F766E] hover:bg-[#F0F8F6]'
                       }`}
                     >
-                      <div className="text-[0.95rem] font-bold text-[#0A5C55]">
+                      <div className="text-[0.9375rem] font-bold text-[#0A5C55]">
                         {preset.categoryLabel}
                       </div>
-                      <div className="text-[1.125rem] font-semibold text-[#0B1F1C] leading-[1.5] mt-0.5">
+                      <div className="text-[1.0625rem] font-semibold text-[#0B1F1C] leading-[1.5] mt-0.5">
                         {preset.title}
                       </div>
                     </button>
@@ -446,7 +446,7 @@ export function AssistantModal({
               <span className="block text-[1.0625rem] font-bold text-[#0B1F1C] mb-2">
                 Акцент подачи
               </span>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {POST_FOCUS_OPTIONS.map((opt) => {
                   const active = focus === opt.id;
                   return (
@@ -456,7 +456,7 @@ export function AssistantModal({
                       onClick={() =>
                         onUpdateDraft(networkId, (prev) => ({ ...prev, focus: opt.id }))
                       }
-                      className={`text-left rounded-xl border-2 px-3.5 py-2.5 text-[1.0625rem] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
+                      className={`min-w-0 text-left rounded-xl border-2 px-3.5 py-2.5 text-[0.95rem] leading-snug whitespace-normal break-words transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] ${
                         active
                           ? 'border-[#0F766E] bg-[#E6F4F1] text-[#0B1F1C] font-bold'
                           : 'border-[#B5D0CB] bg-white text-[#1E3532] font-medium hover:bg-[#F2F8F7]'
@@ -494,7 +494,7 @@ export function AssistantModal({
                 type="button"
                 disabled={isLoading}
                 onClick={() => handleGenerate()}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] disabled:opacity-60 text-white text-[1.1875rem] font-bold py-3.5 px-6 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+                className="min-w-0 max-w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] disabled:opacity-60 text-white text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words py-3.5 px-5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
               >
                 {isLoading ? (
                   <>
@@ -630,11 +630,11 @@ export function AssistantModal({
                 )}
 
                 <div className="mt-5 pt-4 border-t-2 border-[#DCEAE7] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3 min-w-0">
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.1875rem] font-bold py-3.5 px-6 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+                      className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words py-3 px-5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
                     >
                       {copied ? (
                         <>
@@ -653,7 +653,7 @@ export function AssistantModal({
                       type="button"
                       onClick={handleSave}
                       disabled={savedThisDraft}
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-white hover:bg-[#E6F4F1] disabled:bg-[#E6F4F1] disabled:border-[#0F766E] text-[#0B1F1C] text-[1.125rem] font-bold py-3.5 px-5 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                      className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-white hover:bg-[#E6F4F1] disabled:bg-[#E6F4F1] disabled:border-[#0F766E] text-[#0B1F1C] text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words py-3 px-5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
                     >
                       {savedThisDraft ? (
                         <>
@@ -672,7 +672,7 @@ export function AssistantModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="text-[1.0625rem] font-bold text-[#1E3532] hover:text-[#0B1F1C] py-2 px-3 cursor-pointer"
+                    className="min-w-0 text-[1.0625rem] font-bold text-[#1E3532] hover:text-[#0B1F1C] py-2 px-3 rounded-lg whitespace-normal cursor-pointer"
                   >
                     Закрыть
                   </button>

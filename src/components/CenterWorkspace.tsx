@@ -150,7 +150,7 @@ export function CenterWorkspace({
             <button
               type="button"
               onClick={() => onSelectSection('studio')}
-              className="rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[1.0625rem] font-bold text-[#0B1F1C] px-4 py-2.5 transition-colors whitespace-nowrap cursor-pointer"
+              className="min-w-0 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[1rem] font-bold leading-snug text-center whitespace-normal break-words text-[#0B1F1C] px-4 py-2.5 transition-colors cursor-pointer"
             >
               Вернуться в студию
             </button>
@@ -168,7 +168,7 @@ export function CenterWorkspace({
               <button
                 type="button"
                 onClick={() => onOpenAssistant('telegram')}
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.125rem] font-bold px-6 py-3.5 transition-colors cursor-pointer"
+                className="mt-6 min-w-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.0625rem] font-bold leading-snug text-center whitespace-normal px-6 py-3.5 transition-colors cursor-pointer"
               >
                 <span>Создать первый пост</span>
               </button>
@@ -209,20 +209,20 @@ export function CenterWorkspace({
                         <span>{formattedDate}</span>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <button
                           type="button"
                           onClick={() => handleCopySaved(post.id, post.postText)}
-                          className="inline-flex items-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] px-4 py-2 text-[1.0625rem] font-bold text-[#0B1F1C] transition-colors cursor-pointer"
+                          className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7CA69F] bg-[#FAFDFC] hover:bg-[#E6F4F1] px-4 py-2 text-[1rem] font-bold leading-snug text-center whitespace-normal text-[#0B1F1C] transition-colors cursor-pointer"
                         >
                           {isCopied ? (
                             <>
-                              <Check className="w-5 h-5 text-[#0A5C55]" />
+                              <Check className="w-5 h-5 text-[#0A5C55] shrink-0" />
                               <span className="text-[#0A5C55]">Скопировано</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-5 h-5" />
+                              <Copy className="w-5 h-5 shrink-0" />
                               <span>Скопировать</span>
                             </>
                           )}
@@ -231,9 +231,9 @@ export function CenterWorkspace({
                           type="button"
                           onClick={() => onDeleteSavedPost(post.id)}
                           aria-label="Удалить сохранённый пост"
-                          className="p-2.5 rounded-xl border-2 border-transparent hover:border-[#FCA5A5] text-[#1E3532] hover:text-[#991B1B] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                          className="min-w-[2.75rem] min-h-[2.75rem] p-2.5 rounded-xl border-2 border-transparent hover:border-[#FCA5A5] text-[#1E3532] hover:text-[#991B1B] hover:bg-[#FEF2F2] inline-flex items-center justify-center transition-colors cursor-pointer"
                         >
-                          <Trash2 className="w-5 h-5" />
+                          <Trash2 className="w-5 h-5 shrink-0" />
                         </button>
                       </div>
                     </div>
@@ -297,7 +297,7 @@ export function CenterWorkspace({
                 type="button"
                 disabled={driveState.status === 'loading'}
                 onClick={onRefreshDrive}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0F766E] bg-white hover:bg-[#E6F4F1] disabled:opacity-60 text-[#0A5C55] text-[1.0625rem] font-bold px-4 py-2.5 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#0F766E] bg-white hover:bg-[#E6F4F1] disabled:opacity-60 text-[#0A5C55] text-[1rem] font-bold leading-snug text-center whitespace-normal px-4 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
               >
                 {driveState.status === 'loading' ? (
                   <>
@@ -457,7 +457,7 @@ export function CenterWorkspace({
                   type="button"
                   disabled={isParsingFiles}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] disabled:opacity-60 text-white text-[1.0625rem] font-bold px-4 py-2.5 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
+                  className="min-w-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] disabled:opacity-60 text-white text-[1rem] font-bold leading-snug text-center whitespace-normal px-4 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
                 >
                   {isParsingFiles ? (
                     <>
@@ -476,7 +476,7 @@ export function CenterWorkspace({
                   <button
                     type="button"
                     onClick={() => onUpdateExtraKnowledge('')}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[1.0625rem] font-bold text-[#0B1F1C] px-3.5 py-2 transition-colors cursor-pointer"
+                    className="min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#B5D0CB] bg-[#FAFDFC] hover:bg-[#E6F4F1] text-[1rem] font-bold leading-snug text-center whitespace-normal text-[#0B1F1C] px-3.5 py-2.5 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4 shrink-0" />
                     <span>Очистить</span>
@@ -564,13 +564,13 @@ export function CenterWorkspace({
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2.5 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                             <button
                               type="button"
                               onClick={() =>
                                 setExpandedFileId(isExpanded ? null : file.id)
                               }
-                              className="rounded-xl border-2 border-[#7CA69F] bg-white hover:bg-[#E6F4F1] px-3.5 py-2 text-[1.0625rem] font-bold text-[#0B1F1C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                              className="min-w-0 rounded-xl border-2 border-[#7CA69F] bg-white hover:bg-[#E6F4F1] px-3.5 py-2 text-[1rem] font-bold leading-snug text-center whitespace-normal text-[#0B1F1C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
                             >
                               {isExpanded ? 'Скрыть текст' : 'Показать текст'}
                             </button>
@@ -578,7 +578,7 @@ export function CenterWorkspace({
                             <button
                               type="button"
                               onClick={() => onRemoveKnowledgeFile(file.id)}
-                              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#FCA5A5] bg-white hover:bg-[#FEF2F2] px-3.5 py-2 text-[1.0625rem] font-bold text-[#991B1B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#DC2626]"
+                              className="min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#FCA5A5] bg-white hover:bg-[#FEF2F2] px-3.5 py-2 text-[1rem] font-bold leading-snug text-center whitespace-normal text-[#991B1B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#DC2626]"
                             >
                               <Trash2 className="w-4 h-4 shrink-0" />
                               <span>Удалить</span>
@@ -617,7 +617,7 @@ export function CenterWorkspace({
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           {SOCIAL_NETWORK_ORDER.map((id) => {
             const net = SOCIAL_NETWORKS[id];
             return (
@@ -625,26 +625,26 @@ export function CenterWorkspace({
                 key={id}
                 type="button"
                 onClick={() => onOpenAssistant(id)}
-                className="group text-left rounded-2xl border-2 border-[#8FB5AF] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] p-6 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                className="group min-w-0 w-full text-left rounded-2xl border-2 border-[#8FB5AF] bg-[#FAFDFC] hover:bg-[#E6F4F1] hover:border-[#0F766E] p-6 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
               >
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="w-12 h-12 rounded-xl bg-[#0F766E] text-white flex items-center justify-center shrink-0 group-hover:bg-[#0B5B54] transition-colors">
                     <SocialNetworkIcon id={id} className="w-6 h-6" />
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-[1.0625rem] font-bold text-[#0A5C55] whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 text-[1rem] font-bold text-[#0A5C55] whitespace-normal text-right leading-snug">
                     <span>Открыть диалог</span>
-                    <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-display text-[1.5rem] font-bold text-[#0B1F1C] leading-tight">
+                <h2 className="mt-4 font-display text-[1.4375rem] font-bold text-[#0B1F1C] leading-tight break-words">
                   {net.name}
                 </h2>
-                <p className="mt-2 text-[1.125rem] text-[#1E3532] leading-[1.6]">
+                <p className="mt-2 text-[1.0625rem] text-[#1E3532] leading-[1.6]">
                   {net.audienceNote}
                 </p>
 
-                <div className="mt-4 pt-3.5 border-t-2 border-[#D9EAE7] flex flex-wrap items-center gap-2 text-[1.0625rem] text-[#1E3532]">
+                <div className="mt-4 pt-3.5 border-t-2 border-[#D9EAE7] flex flex-wrap items-center gap-2 text-[1rem] text-[#1E3532]">
                   <span className="font-mono-nums font-bold text-[#0B1F1C]">
                     {net.recommendedRange}
                   </span>
@@ -660,8 +660,8 @@ export function CenterWorkspace({
       {/* Отдельный блок: Статьи для форумов */}
       <section className="bg-gradient-to-br from-white to-[#F3F9F8] border-2 border-[#7CA69F] rounded-2xl p-7 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b-2 border-[#DCEAE7]">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5 mb-2">
+          <div className="max-w-2xl min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5 mb-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0F766E] text-white font-bold text-[0.875rem] uppercase tracking-wide">
                 <SocialNetworkIcon id="forum" className="w-4 h-4 shrink-0" />
                 <span>Аналитический формат</span>
@@ -681,7 +681,7 @@ export function CenterWorkspace({
           <button
             type="button"
             onClick={() => onOpenAssistant('forum')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.125rem] font-bold px-6 py-3.5 transition-colors whitespace-nowrap cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 shrink-0"
+            className="min-w-0 max-w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] hover:bg-[#0B5B54] text-white text-[1.0625rem] font-bold leading-snug text-center whitespace-normal break-words px-5 py-3.5 transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
           >
             <SocialNetworkIcon id="forum" className="w-5 h-5 shrink-0" />
             <span>
@@ -820,7 +820,7 @@ export function CenterWorkspace({
           </div>
 
           <div
-            className="flex items-center gap-1.5 p-1.5 bg-[#E6F1EF] border-2 border-[#9BC5BE] rounded-xl"
+            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#E6F1EF] border-2 border-[#9BC5BE] rounded-xl max-w-full"
             role="group"
             aria-label="Быстрая целевая соцсеть для тем"
           >
@@ -832,7 +832,7 @@ export function CenterWorkspace({
                   key={id}
                   type="button"
                   onClick={() => setQuickNetwork(id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-[1rem] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-w-0 px-3 py-1.5 rounded-lg text-[0.9375rem] font-bold leading-snug text-center whitespace-normal transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#0F766E] text-white shadow-xs'
                       : 'text-[#132A27] hover:bg-white'
@@ -849,7 +849,7 @@ export function CenterWorkspace({
           {filteredTopics.map((item) => (
             <div
               key={item.id}
-              className="py-5 first:pt-5 last:pb-1 flex items-start justify-between gap-5"
+              className="py-5 first:pt-5 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-[1.0625rem] text-[#1E3532] mb-1.5">
@@ -868,7 +868,7 @@ export function CenterWorkspace({
               <button
                 type="button"
                 onClick={() => onOpenAssistant(quickNetwork, item.title)}
-                className="shrink-0 self-center rounded-xl border-2 border-[#0F766E] bg-[#FAFDFC] hover:bg-[#0F766E] text-[#0A5C55] hover:text-white text-[1.0625rem] font-bold px-4 py-2.5 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
+                className="min-w-0 sm:shrink-0 self-start sm:self-center rounded-xl border-2 border-[#0F766E] bg-[#FAFDFC] hover:bg-[#0F766E] text-[#0A5C55] hover:text-white text-[1rem] font-bold leading-snug text-center whitespace-normal break-words px-4 py-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0F766E]"
               >
                 {quickNetwork === 'forum'
                   ? 'Статья для форума'

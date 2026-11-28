@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   :root {
     --font-display: "Manrope", system-ui, -apple-system, sans-serif;
     --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
@@ -14,6 +20,12 @@
     color: #0b1f1c;
     font-size: 1.1875rem; /* 19px base at normal scale */
     line-height: 1.65;
+  }
+
+  button,
+  [role="button"] {
+    box-sizing: border-box;
+    max-width: 100%;
   }
 
   h1,
